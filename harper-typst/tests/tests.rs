@@ -362,3 +362,16 @@ fn condensed_apostrophes() {
         ]
     ))
 }
+
+#[test]
+fn test_crlf_newlines() {
+    use harper_core::parsers::StrParser;
+
+    let unix = Typst.parse_str("First sentence.\nSecond sentence.");
+    let dos = Typst.parse_str("First sentence.\r\nSecond sentence.");
+
+    let unix_kinds: Vec<_> = unix.iter().map(|token| &token.kind).collect();
+    let dos_kinds: Vec<_> = dos.iter().map(|token| &token.kind).collect();
+
+    assert_eq!(unix_kinds, dos_kinds);
+}

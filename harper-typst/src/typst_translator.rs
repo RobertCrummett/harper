@@ -342,14 +342,11 @@ impl<'a> TypstTranslator<'a> {
         match expr {
             Expr::Text(text) => self.parse_english(text.get(), offset.push_to_span(text.span())?),
             Expr::Space(a) => {
-                let mut chars = get_text!(a).chars();
-                let first_char = chars.next().unwrap();
-                let length = chars.count() + 1;
-
-                if first_char == '\n' {
+                let text = get_text!(a);
+                if text.starts_with('\n') || text.starts_with("\r\n") {
                     token!(a, TokenKind::Newline(1))
                 } else {
-                    token!(a, TokenKind::Space(length))
+                    token!(a, TokenKind::Space(text.chars().count()))
                 }
             }
             Expr::Linebreak(a) => token!(a, TokenKind::Newline(1)),
